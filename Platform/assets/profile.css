@@ -1,0 +1,421 @@
+/* Profile page styles — rewritten to match provided screenshot
+   - frosted panel with top banner
+   - overlapping circular avatar
+   - top-right Edit button (pill)
+   - two-column form with rounded inputs
+*/
+
+:root{
+  --bg-glass: rgba(255,255,255,0.06);
+  --panel-border: rgba(255,255,255,0.08);
+  --muted: rgba(230,238,248,0.6);
+  --accent: #4b86f6;
+  --accent-strong: #2f6fe6;
+  --glass-strong: rgba(255,255,255,0.08);
+}
+
+*{
+    box-sizing:border-box
+}
+html,body
+{height:100%
+}
+body {
+    
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: none; /* moved to pseudo-element so it can be blurred */
+    overflow-x: hidden;
+}
+
+/* blurred background image */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    background-image: url('bg-img.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: blur(20px); /* adjust blur and brightness as needed */
+    transform: scale(1.03); /* prevents edge halo from blur */
+    z-index: -2;
+    pointer-events: none;
+    will-change: filter, transform;
+}
+
+.main-header {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255,255,255,0.04); /* slight translucency so shadow is visible */
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0 7%;
+    z-index: 1000; /* ensure it stays above content */
+    box-shadow: 0 3px 5px rgba(0,0,0,0.35); /* drop shadow */
+    border-bottom: 1px solid rgba(224, 223, 223, 0.568);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    
+}
+
+.logo {
+    height: 85px;
+    width: 85px;
+}
+
+.header-left h1 {
+    font-size: 38px;
+    margin: 0 0 0 12px;
+    color: white;
+    font-weight: 850;
+    font-family: "Archivo Black", sans-serif;
+}
+
+.header-right {
+    padding-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+}
+
+.media-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    height: 100%;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.header-right a,
+.header-right .profile-toggle {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    transition: background-color 0.2s;
+    font-size: 25px;
+    font-family: "Archivo Black", sans-serif;
+}
+
+.header-right .media-icon ion-icon {
+    font-size: 38px;
+    pointer-events: none;
+}
+
+
+
+.header-right a.active {
+    color: rgb(255, 255, 255);
+}
+
+.profile-menu {
+    position: relative;
+    height: 100%;
+}
+
+.profile-toggle {
+    border-radius: 50%;
+    padding: 0 18px;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%; /* Keeps it right under the navbar */
+    right: 0;
+    min-width: 180px;
+
+    /* 🎨 Glassmorphism background */
+    background: rgba(230, 226, 226, 0.712); /* semi-transparent base */
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(250, 250, 250, 0.671);
+    border-radius: 10px;
+
+    /* Layout + visuals */
+    padding: 10px 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    /* Animation + visibility */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+    position: relative;
+    z-index: 1;
+    padding: 10px 18px;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.profile-menu.open .profile-dropdown,
+.profile-menu:focus-within .profile-dropdown,
+.profile-menu:hover .profile-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-dropdown::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04));
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.notification-btn,
+.profile-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    height: 100%;
+    padding: 0 16px;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.notification-btn:hover,
+.profile-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-btn img,
+.profile-btn img {
+    width: 24px;
+    height: 24px;
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+
+body{
+  margin:0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: transparent;
+  color: #eef3f8;
+}
+
+/* full-page blurred background (keeps existing bg-img.jpg reference) */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image: url('bg-img.jpg');
+  background-size:cover;background-position:center;
+  filter: blur(18px) saturate(120%);
+  transform: scale(1.03);
+  z-index:-2;pointer-events:none;
+}
+
+/* container */
+.profile-container{
+  position:relative;
+  width: calc(100% - 160px);
+  max-width:1100px;
+  margin:120px auto 60px;
+  border-radius:12px;
+  overflow:visible;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border:1px solid var(--panel-border);
+  box-shadow: 0 12px 40px rgba(2,6,23,0.55);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* top banner created with pseudo element so markup doesn't need changes */
+.profile-container::before{
+  content:"";
+  border-radius: 12px 12px 0 0;
+  display:block;
+  width:100%;
+  height:120px;
+  background: linear-gradient(90deg, rgba(20,120,170,0.95), rgba(43, 3, 35, 0.85));
+  filter: none;
+}
+
+/* profile header (avatar + name + edit) */
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    position:relative; /* allow absolute children (edit/change buttons) to anchor here */
+    padding-left: 60px;
+    margin-top: -64px; /* pull up further to overlap banner and vertically center items */
+}
+
+.profile-img-wrapper{
+    position:relative;
+    flex: 0 0 96px;
+}
+
+.profile-img-wrapper img{
+  width:100px;
+  height:100px;
+  border-radius:100%;
+  object-fit:cover;
+  border:4px solid rgba(255,255,255,0.18);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+/* small change-image button positioned under the email text */
+#changeImgBtn{
+    position:absolute;
+    left: -20px; /* align to the start of the info column (tweak if needed) */
+    top: 100px;   /* place near the bottom of the email line */
+    z-index: 30;
+    display:inline-block;
+    padding:6px 10px;
+    font-size:10px;
+    border-radius:8px;
+    border:none;
+    color:#fff;
+    background:rgba(0,0,0,0.45);
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,0.5);
+}
+
+.profile-info{
+    flex:1
+}
+.profile-info h2{
+    margin:0;
+    color:#ffffff;
+    font-size:30px;
+    font-weight:700;
+}
+.profile-info p{
+    margin:10px 0 0 0;
+    color:var(--muted);
+    font-size:18px
+}
+
+/* top-right edit button (matches screenshot) */
+#editBtn{
+  position:absolute; /* anchor to the container */
+  right:24px;
+  top:20px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-strong));
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow: 0 8px 18px rgba(36,64,124,0.35);
+}
+
+/* form area */
+#profileForm{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px 28px;
+  margin: 20px;
+  padding: 18px 36px 36px 36px;
+}   
+
+.form-group{
+    display:flex;
+    flex-direction:column
+}
+.form-group label{
+    font-size:13px;
+    color:#d9e7fb;
+    margin-bottom:8px
+}
+
+#profileForm input{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
+  color:#fff;
+  outline:none;
+  font-size:14px;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+#profileForm input:disabled{
+    opacity:0.7;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+}
+#profileForm input:focus{
+    box-shadow:0 8px 18px rgba(46,84,204,0.12);
+    border-color:rgba(76,143,255,0.9)
+}
+
+/* make the last two password inputs sit in the same grid style */
+.form-row-full{grid-column:1 / -1}
+
+#saveBtn{
+  grid-column: 2 / 3; 
+  justify-self:end; 
+  background:var(--accent);
+  color:#fff;border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(46,84,204,0.18);
+}
+
+/* responsive tweaks */
+@media (max-width:900px){
+  .profile-container{ width: calc(100% - 40px); margin-top:100px }
+  #profileForm{ grid-template-columns: 1fr; }
+  .profile-header{ margin-top:-36px; padding:18px 20px 12px 20px }
+  .profile-img-wrapper{ flex:0 0 76px }
+  .profile-img-wrapper img{ width:76px;height:76px }
+  #editBtn{ right:14px; top:12px; padding:7px 12px }
+  #saveBtn{ grid-column: 1 / -1; justify-self:stretch }
+}
+
+/* small utility */
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+

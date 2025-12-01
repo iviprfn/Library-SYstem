@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup.css">
+    <title>Sign Up - CPC Library</title>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Left side: Form -->
+        <div class="signup-left">
+            <form class="signup-form" action="signup.php" method="post">
+                <div class="form-row">
+                    <div class="field">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" placeholder="First Name" required>
+                    </div>
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" placeholder="Last Name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label>Student Id</label>
+                        <input type="text" name="student_id" placeholder="Student Id" required>
+                    </div>
+                    <div class="field">
+                        <label>Year & Section</label>
+                        <input type="text" name="year_section" placeholder="Year & Section" required>
+                    </div>
+                </div>
+                <div class="field full">
+                    <label>Enter e-mail</label>
+                    <input type="email" name="email" placeholder="Enter e-mail" required>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label>Enter password</label>
+                        <input type="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="field">
+                        <label>Confirm password</label>
+                        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-create">Create Account</button>
+            </form>
+        </div>
+        
+        <!-- Right side: Branding -->
+        <div class="signup-right">
+            <img src="logo.png" alt="CPC Logo" class="logo">
+            <h1>CPC Library</h1>
+            <h2>Sign Up</h2>
+            <p>for Students</p>
+        </div>
+    </div>
+</body>
+</html>

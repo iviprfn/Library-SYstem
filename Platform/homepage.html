@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="hompage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lexend+Exa:wght@100..900&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <title>CPC Library - Home</title>
+</head>
+
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+           <a href="../Platform/homepage.html"> <img src="logo.png" alt="CPC Library Logo" class="logo">
+            <h1>CPC Library</h1></a>
+        </div>
+        <nav class="header-right">
+            <a href="../Platform/homepage.html" class="active">Home</a>
+            <div class="profile-menu">
+                <button class="media-icon profile-toggle" aria-haspopup="true" aria-expanded="false">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                </button>
+                <div class="profile-dropdown" role="menu">
+                    <a href="../Platform/profile.html" role="menuitem">Profile</a>
+                    <a href="../Platform/history.html" role="menuitem">History</a>
+                    <a href="../Platform/index.html" role="menuitem"> <button type="button" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+           <div class="notification-menu">
+    <button class="media-icon notification-toggle" aria-haspopup="true" aria-expanded="false">
+        <ion-icon name="notifications-circle-outline"></ion-icon>
+        <span class="notification-badge">3</span>
+    </button>
+
+    <div class="notification-dropdown">
+        <h4>Notifications</h4>
+
+        <div class="notification-item">
+            <p><strong>New book available:</strong> Biology 101</p>
+            <small>2 minutes ago</small>
+        </div>
+
+        <div class="notification-item">
+            <p>Your book request was <strong>approved</strong></p>
+            <small>10 minutes ago</small>
+        </div>
+
+        <div class="notification-item">
+            <p>Reminder: Return your borrowed book tomorrow</p>
+            <small>1 hour ago</small>
+        </div>
+
+        <div class="see-all">
+            <a href="#">See all notifications</a>
+        </div>
+    </div>
+</div>
+
+
+            
+            
+        </nav>
+    </header>
+
+   <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2>Welcome, username123!</h2>
+            
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card books-available">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Books Available</h3>
+                        <p>25</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card currently-borrowed">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <h3>Currently Borrowed</h3>
+                        <p>1</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card favorited-books">
+                    <a href="../Platform/favoritedbooks.html"><div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                       <h3>Favorited Books</h3></a>
+                        <p>2</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse Books Section -->
+        <section class="browse-section">
+            <h2>Browse Books</h2>
+            <div class="search-container">
+                <input type="text" placeholder="Search title or author..." class="search-input">
+                <select class="category-select">
+                    <option value="all">All</option>
+                    <option value="fiction">Fiction</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="programming">Programming</option>
+                </select>
+            </div>
+
+            <!-- Recent Books Grid -->
+            <div class="recent-books">
+                <h3>Recent viewed books</h3>
+                <div class="books-grid">
+              
+                  <!-- Row 1 -->
+                  <div class="book-card" data-category="fiction">
+                     
+                    <img src="hey-grandude.jpg" alt="Hey Grandude">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Hey Grandude!</h4>
+                      <p class="author">By Paul McCartney</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Fiction</div>
+                        <button class="favorite-btn">★</button>
+                        <span class="stock">1 of 5 left</span>
+                      </div>
+                    </div>
+                    
+                  </div>
+              
+                  <div class="book-card" data-category="science">
+                    <img src="calculus.jpg" alt="Basic Calculus">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Basic Calculus</h4>
+                      <p class="author">By John Smith</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Mathematics</div>
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">5 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="book-card" data-category="science">
+                    <img src="mathematics.png" alt="Mathematics">
+                    <span class="availability not-available">Not Available</span>
+                    <div class="book-info">
+                      <h4>Mathematics</h4>
+                      <p class="author">By Jane Doe</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Mathematics</div>
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">0 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="book-card" data-category="history">
+                    <img src="philippine-history.jpg" alt="History of the Philippines">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>History of the Philippines</h4>
+                      <p class="author">By Maria Santos</p>
+                      <div class="book-info-bottom">
+                        <div class="category">History</div>
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">4 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <!-- Row 2 -->
+                  <div class="book-card" data-category="fiction">
+                    <img src="romeo-juliet.jpg" alt="Romeo and Juliet">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Romeo and Juliet</h4>
+                      <p class="author">By William Shakespeare</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Fiction</div>
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">1 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="book-card" data-category="history">
+                    <img src="readings-philippine-history.PNG" alt="Readings in Philippine History">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Readings in Philippine History</h4>
+                      <p class="author">By Dr. Jose Rizal</p>
+                      <div class="book-info-bottom">
+                        <div class="category">History</div>
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">3 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="book-card" data-category="programming">
+                    <img src="python.jpg" alt="Python Class XI">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Python Class XI</h4>
+                      <p class="author">By Harsh Bhasin</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Programming</div>
+                        <button class="favorite-btn">★</button>
+                        <span class="stock">3 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <div class="book-card" data-category="programming">
+                    <img src="java-guide.jpg" alt="Guide to Java">
+                    <span class="availability available">Available</span>
+                    <div class="book-info">
+                      <h4>Guide to Java</h4>
+                      <p class="author">By James Gosling</p>
+                      <div class="book-info-bottom">
+                        <div class="category">Programming</div>
+                        
+                        <button class="favorite-btn">★</button>
+
+                        <span class="stock">3 of 5 left</span>
+                      </div>
+                    </div>
+                  </div>
+              
+                </div>
+              </div>
+              
+        </section>
+    </main>
+    <div id="bookModal" class="modal">
+
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="modal-content">
+
+        <div class="modal-img-wrapper">
+    <img id="modal-img" src="book1.jpg">
+</div>
+
+        <div class="modal-info">
+            <h1 id="modal-title">Hey Grandude!</h1>
+            <p class="author">by <span id="modal-author">Paul McCartney</span></p>
+
+            <div class="meta">
+                <p>📚 3 of 5 copies available</p>
+                <p>⏳ Loan Period: 7 days</p>
+                <p>📂 Category: <span id="modal-category">Fiction</span></p>
+            </div>
+
+            <h3>Summary</h3>
+            <p>
+                Hey Grandude! is a picture book for children written by Paul McCartney
+                and illustrated by Kathryn Durst. It was published by Puffin Books
+                in September 2019.
+            </p>
+
+            <button class="borrow-btn">Borrow</button>
+        </div>
+
+    </div>
+
+</div>
+<!-- Borrow Form Modal -->
+<div id="borrowFormModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeBorrowForm">&times;</span>
+    <h2>Borrow Book</h2>
+    <form id="borrowForm" class="borrow-form-grid">
+      <!-- Row 1 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="borrowerName">Full Name:</label>
+          <input type="text" id="borrowerName" name="borrowerName" required>
+        </div>
+        <div class="form-group">
+          <label for="schoolId">School ID:</label>
+          <input type="text" id="schoolId" name="schoolId" required>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="course">Course:</label>
+          <input type="text" id="course" name="course" required>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="borrowDate">Borrow Date:</label>
+          <input type="date" id="borrowDate" name="borrowDate" required>
+        </div>
+        <div class="form-group">
+          <label for="returnDate">Return Date:</label>
+          <input type="date" id="returnDate" name="returnDate" required>
+        </div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+    <script>
+        const profileMenu = document.querySelector('.profile-menu');
+        const profileToggle = profileMenu?.querySelector('.profile-toggle');
+        const dropdown = profileMenu?.querySelector('.profile-dropdown');
+
+        if (profileMenu && profileToggle && dropdown) {
+            const closeMenu = () => {
+                profileMenu.classList.remove('open');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            };
+
+            profileToggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                const isOpen = profileMenu.classList.toggle('open');
+                profileToggle.setAttribute('aria-expanded', String(isOpen));
+                if (isOpen) {
+                    dropdown.querySelector('[role="menuitem"]')?.focus();
+                }
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!profileMenu.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            profileMenu.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeMenu();
+                    profileToggle.focus();
+                }
+            });
+        }
+
+        const categorySelect = document.querySelector('.category-select');
+        const bookCards = Array.from(document.querySelectorAll('.books-grid .book-card'));
+
+        if (categorySelect && bookCards.length) {
+            const filterBooks = () => {
+                const selected = categorySelect.value;
+                bookCards.forEach((card) => {
+                    const cardCategory = card.dataset.category || 'all';
+                    if (selected === 'all' || cardCategory === selected) {
+                        card.classList.remove('is-hidden');
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+            };
+
+            categorySelect.addEventListener('change', filterBooks);
+            filterBooks();
+        }
+        function openModal(img, title, author, category) {
+    document.getElementById("bookModal").style.display = "flex";
+
+    if (img) {
+        document.getElementById("modal-img").src = img;
+        document.getElementById("modal-title").innerText = title;
+        document.getElementById("modal-author").innerText = author;
+        document.getElementById("modal-category").innerText = category;
+    }
+}
+
+function closeModal() {
+    document.getElementById("bookModal").style.display = "none";
+}
+/* ----- MAKE BOOK CARDS OPEN MODAL ----- */
+const cards = document.querySelectorAll(".book-card");
+
+cards.forEach(card => {
+    card.addEventListener("click", () => {
+
+        const img = card.querySelector("img").src;
+        const title = card.querySelector("h4").textContent;
+        const author = card.querySelector(".author").textContent.replace("By ", "");
+        const category = card.querySelector(".category").textContent;
+        const stock = card.querySelector(".stock").textContent;
+
+        openModal(img, title, author, category, stock);
+    });
+});
+
+
+function openModal(img, title, author, category, stock) {
+    const modal = document.getElementById("bookModal");
+
+    modal.style.display = "flex";
+
+    document.getElementById("modal-img").src = img;
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-author").textContent = author;
+    document.getElementById("modal-category").textContent = category;
+
+    // change availability text
+    document.querySelector(".meta p").innerHTML = "📚 " + stock;
+}
+
+function closeModal() {
+    document.getElementById("bookModal").style.display = "none";
+}
+
+/* Close when background is clicked */
+window.addEventListener("click", (e) => {
+    const modal = document.getElementById("bookModal");
+    if (e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+// Get Borrow button inside book modal
+const borrowBtn = document.querySelector(".bookModal .borrow-btn, #bookModal .borrow-btn");
+
+// Get Borrow Form Modal
+const borrowFormModal = document.getElementById("borrowFormModal");
+
+// Close button of borrow form
+const closeBorrowForm = document.getElementById("closeBorrowForm");
+
+// Open borrow form modal when clicking Borrow
+document.querySelectorAll(".borrow-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent closing the book modal
+    borrowFormModal.style.display = "flex";
+  });
+});
+
+// Close borrow form modal
+closeBorrowForm.onclick = () => {
+  borrowFormModal.style.display = "none";
+}
+
+// Close modal if clicking outside content
+window.addEventListener("click", (e) => {
+  if (e.target === borrowFormModal) {
+    borrowFormModal.style.display = "none";
+  }
+});
+
+// Optional: handle form submission
+document.getElementById("borrowForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Borrow request submitted!");
+  borrowFormModal.style.display = "none";
+});
+// Array to store favorited books (could later be stored in localStorage)
+let favoritedBooks = [];
+
+// Favorite button toggle
+document.querySelectorAll('.favorite-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent opening modal
+        const card = btn.closest('.book-card');
+        const title = card.querySelector('h4').textContent;
+        const author = card.querySelector('.author').textContent.replace("By ", "");
+        const img = card.querySelector('img').src;
+
+        // Toggle 'favorited' class
+        btn.classList.toggle('favorited');
+
+        // Add or remove from favoritedBooks array
+        const index = favoritedBooks.findIndex(book => book.title === title);
+        if (index === -1) {
+            favoritedBooks.push({ title, author, img });
+        } else {
+            favoritedBooks.splice(index, 1);
+        }
+
+        // Update Favorited Books Page
+        updateFavoritedBooksPage();
+    });
+});
+
+// Function to update Favorited Books page
+function updateFavoritedBooksPage() {
+    // Only if the favorited books page exists
+    const container = document.querySelector('.favorited-books-grid');
+    if (!container) return;
+
+    container.innerHTML = ''; // clear previous
+    favoritedBooks.forEach(book => {
+        const bookCard = document.createElement('div');
+        bookCard.classList.add('book-card');
+        bookCard.innerHTML = `
+            <img src="${book.img}" alt="${book.title}">
+            <span class="availability available">Favorited</span>
+            <div class="book-info">
+                <h4>${book.title}</h4>
+                <p class="author">${book.author}</p>
+            </div>
+        `;
+        container.appendChild(bookCard);
+    });
+
+const notificationBtn = document.querySelector('.notification-toggle');
+const notificationMenu = document.querySelector('.notification-menu');
+
+notificationBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    notificationMenu.classList.toggle('open');
+});
+
+// Close on outside click
+document.addEventListener('click', (e) => {
+    if (!notificationMenu.contains(e.target)) {
+        notificationMenu.classList.remove('open');
+    }
+});
+
+}
+
+    </script>
+</body>
+</html>

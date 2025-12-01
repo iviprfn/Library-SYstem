@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lexend+Exa:wght@100..900&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <title>CPC Library - Home</title>
+</head>
+<header class="main-header">
+        <div class="header-left">
+           <a href="../Platform/homepage.html"> <img src="logo.png" alt="CPC Library Logo" class="logo">
+            <h1>CPC Library</h1></a>
+        </div>
+        <nav class="header-right">
+            <a href="../Platform/homepage.html" class="active">Home</a>
+            <div class="profile-menu">
+                <button class="media-icon profile-toggle" aria-haspopup="true" aria-expanded="false">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                </button>
+                <div class="profile-dropdown" role="menu">
+                    <a href="../Platform/profile.html" role="menuitem">Profile</a>
+                    <a href="../Platform/history.html" role="menuitem">History</a>
+                    <a href="../Platform/index.html" role="menuitem"> <button type="button" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+            <a href="#" class="media-icon"><ion-icon name="notifications-circle-outline"></ion-icon></a>
+            
+        </nav>
+    </header>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-img-wrapper">
+                <img id="profile-img" src="../193383bd2dfa46513137e69e56f9b555.jpg" alt="Profile Picture">
+                <input type="file" id="imgUpload" style="display:none;">
+                <button id="changeImgBtn">Change</button>
+            </div>
+            <div class="profile-info">
+                <h2 id="display-name">Alexa Rawles</h2>
+                <p id="display-email">alexarawles@gmail.com</p>
+            </div>
+            <button id="editBtn">Edit</button>
+        </div>
+
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" value="Alexa Rawles">
+            </div>
+            <div class="form-group">
+                <label for="studentID">Student ID</label>
+                <input type="text" id="studentID" value="2024123">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" value="alexarawles@gmail.com">
+            </div>
+            <div class="form-group">
+                <label for="course">Course</label>
+                <input type="text" id="course" value="BSIT">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Change Password">
+            </div>
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" placeholder="Enter new password">
+            </div>
+            <button type="submit" id="saveBtn">Save Changes</button>
+        </form>
+    </div>  
+    
+    <script>
+        const profileMenu = document.querySelector('.profile-menu');
+        const profileToggle = profileMenu?.querySelector('.profile-toggle');
+        const dropdown = profileMenu?.querySelector('.profile-dropdown');
+
+        if (profileMenu && profileToggle && dropdown) {
+            const closeMenu = () => {
+                profileMenu.classList.remove('open');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            };
+
+            profileToggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                const isOpen = profileMenu.classList.toggle('open');
+                profileToggle.setAttribute('aria-expanded', String(isOpen));
+                if (isOpen) {
+                    dropdown.querySelector('[role="menuitem"]')?.focus();
+                }
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!profileMenu.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            profileMenu.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeMenu();
+                    profileToggle.focus();
+                }
+            });
+        }
+
+        const categorySelect = document.querySelector('.category-select');
+        const bookCards = Array.from(document.querySelectorAll('.books-grid .book-card'));
+
+        if (categorySelect && bookCards.length) {
+            const filterBooks = () => {
+                const selected = categorySelect.value;
+                bookCards.forEach((card) => {
+                    const cardCategory = card.dataset.category || 'all';
+                    if (selected === 'all' || cardCategory === selected) {
+                        card.classList.remove('is-hidden');
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+            };
+
+            categorySelect.addEventListener('change', filterBooks);
+            filterBooks();
+        }
+
+        const editBtn = document.getElementById('editBtn');
+const saveBtn = document.getElementById('saveBtn');
+const profileForm = document.getElementById('profileForm');
+const profileImg = document.getElementById('profile-img');
+const imgUpload = document.getElementById('imgUpload');
+const changeImgBtn = document.getElementById('changeImgBtn');
+
+// Toggle form editable
+editBtn.addEventListener('click', () => {
+    profileForm.querySelectorAll('input').forEach(input => input.disabled = !input.disabled);
+});
+
+// Change profile picture
+changeImgBtn.addEventListener('click', () => imgUpload.click());
+
+imgUpload.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            profileImg.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+// Save changes
+profileForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('display-name').innerText = document.getElementById('fullName').value;
+    document.getElementById('display-email').innerText = document.getElementById('email').value;
+    alert('Profile updated successfully!');
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="entercode.css">
+
+    <title>Enter Code - CPC Library</title>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Left side: Form -->
+        <div class="signup-left">
+            <form class="signup-form" onsubmit="return false;">
+                <div class="field">
+                    <label>Enter 6-digit code</label>
+                </div>
+
+                <div class="code-inputs" aria-label="6-digit code">
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                    <input inputmode="numeric" pattern="\\d*" maxlength="1" class="code-input"/>
+                </div>
+
+                <button type="submit" class="btn-create btn-confirm"><a href="../Platform/enternewpass.html">Confirm</a></button>
+                <div class="back-link"><a href="../Platform/forgotpass.html">Back</a></div>
+            </form>
+        </div>
+        
+        <!-- Right side: Branding -->
+        <div class="signup-right">
+            
+            <img src="logo.png" alt="CPC Logo" class="logo">
+            <h1>CPC Library</h1>
+            <h2>Forgot Password</h2>
+        </div>
+    </div>
+</body>
+</html>
